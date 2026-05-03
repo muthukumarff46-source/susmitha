@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hi Anantha Susmitha ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --rose:#e8637a; --rose-light:#f7a3b2; --blush:#fce4ec;
+      --deep:#b5334c; --text:#4a2533; --muted:#9e6070;
+      --shadow:rgba(184,51,76,0.18);
+    }
+    body {
+      min-height:100vh;
+      background:linear-gradient(135deg,#fde8ef 0%,#fce4ec 30%,#f8bbd0 60%,#f48fb1 100%);
+      font-family:'Poppins',sans-serif; color:var(--text);
+      display:flex; align-items:flex-start; justify-content:center;
+      padding:24px 16px 72px; overflow-x:hidden;
+    }
+
+    /* Floating hearts */
+    .hearts-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0;}
+    .heart-particle{position:absolute;bottom:-60px;opacity:0;animation:floatUp linear infinite;}
+    @keyframes floatUp{0%{transform:translateY(0) rotate(0deg);opacity:0;}10%{opacity:.5;}90%{opacity:.15;}100%{transform:translateY(-110vh) rotate(360deg);opacity:0;}}
+
+    /* Confetti canvas */
+    #confettiCanvas{position:fixed;inset:0;pointer-events:none;z-index:999;}
+
+    /* Music bar */
+    .music-bar{
+      position:fixed;bottom:0;left:0;right:0;z-index:200;
+      background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);
+      border-top:1.5px solid rgba(232,99,122,0.2);
+      display:flex;align-items:center;justify-content:center;gap:12px;
+      padding:9px 18px;
+      box-shadow:0 -4px 20px rgba(184,51,76,0.12);
+    }
+    .music-note{font-size:1.1rem;animation:notePulse 1.4s ease-in-out infinite;}
+    @keyframes notePulse{0%,100%{transform:scale(1);}50%{transform:scale(1.3);}}
+    .music-title{font-size:0.75rem;font-weight:500;color:var(--deep);flex:1;text-align:center;max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+    .music-btn{
+      background:linear-gradient(135deg,var(--rose),var(--deep));
+      border:none;border-radius:50%;width:36px;height:36px;
+      color:#fff;font-size:0.95rem;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;
+      box-shadow:0 3px 10px var(--shadow);transition:transform 0.15s;flex-shrink:0;
+    }
+    .music-btn:hover{transform:scale(1.12);}
+    .music-prog-wrap{flex:1;max-width:110px;display:flex;flex-direction:column;gap:2px;}
+    .music-prog{width:100%;height:3px;background:#fce4ec;border-radius:4px;appearance:none;-webkit-appearance:none;outline:none;cursor:pointer;}
+    .music-prog::-webkit-slider-thumb{appearance:none;width:10px;height:10px;border-radius:50%;background:var(--rose);cursor:pointer;}
+    .music-time{font-size:0.62rem;color:var(--muted);text-align:right;}
+    .music-upload{font-size:0.7rem;color:var(--rose);cursor:pointer;font-weight:500;text-decoration:underline dotted;white-space:nowrap;}
+
+    /* Main card */
+    .card{
+      position:relative;z-index:1;
+      background:rgba(255,255,255,0.78);
+      backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+      border:1.5px solid rgba(255,255,255,0.9);
+      border-radius:32px;
+      box-shadow:0 24px 64px var(--shadow),0 4px 16px rgba(232,99,122,0.12);
+      max-width:620px;width:100%;padding:44px 40px 40px;text-align:center;
+    }
+
+    /* Header */
+    .header-badge{
+      display:inline-block;background:linear-gradient(135deg,var(--rose),var(--deep));
+      color:#fff;font-size:0.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+      padding:5px 16px;border-radius:100px;margin-bottom:18px;
+    }
+    h1{font-family:'Dancing Script',cursive;font-size:clamp(2rem,6vw,3rem);font-weight:700;color:var(--deep);line-height:1.15;margin-bottom:8px;}
+    .subtitle{font-size:.88rem;color:var(--muted);letter-spacing:.04em;margin-bottom:32px;}
+
+    /* Divider */
+    .divider{display:flex;align-items:center;gap:10px;margin:0 auto 28px;max-width:280px;}
+    .divider::before,.divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--rose-light));}
+    .divider::after{background:linear-gradient(90deg,var(--rose-light),transparent);}
+    .divider span{font-size:1rem;}
+
+    /* Section title */
+    .section-title{font-family:'Dancing Script',cursive;font-size:1.55rem;color:var(--deep);font-weight:700;margin-bottom:16px;}
+
+    /* ── Countdown ── */
+    .countdown-section{background:linear-gradient(135deg,#fff0f4,#fce4ec);border:1px solid #f8c8d4;border-radius:22px;padding:24px 20px;margin-bottom:30px;}
+    .cd-boxes{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px;}
+    .cbox{background:#fff;border-radius:16px;padding:14px 10px;min-width:70px;box-shadow:0 4px 14px var(--shadow);border:1px solid #fcd1db;}
+    .cbox-num{font-family:'Dancing Script',cursive;font-size:2.2rem;font-weight:700;color:var(--deep);line-height:1;}
+    .cbox-label{font-size:.62rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:4px;}
+    .cd-since{font-size:.76rem;color:var(--muted);margin-top:10px;}
+
+    /* ── Slideshow ── */
+    .slideshow-wrap{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 8px 32px var(--shadow);background:var(--blush);}
+    .slide{position:absolute;inset:0;opacity:0;transition:opacity 0.9s cubic-bezier(.4,0,.2,1);}
+    .slide.active{opacity:1;z-index:1;}
+    .slide img{width:100%;height:100%;object-fit:cover;display:block;}
+    .slide::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(90,15,30,.55) 0%,transparent 55%);pointer-events:none;z-index:2;}
+    .dots{display:flex;justify-content:center;gap:7px;margin:14px 0 4px;}
+    .dot{width:8px;height:8px;border-radius:50%;background:var(--rose-light);cursor:pointer;transition:background .3s,width .3s;}
+    .dot.active{background:var(--rose);width:22px;border-radius:4px;}
+    .caption-box{min-height:42px;margin:10px 0 28px;display:flex;align-items:center;justify-content:center;}
+    .caption{font-size:.92rem;font-weight:500;color:var(--rose);background:linear-gradient(135deg,#fff0f4,#fde8ef);border:1px solid #fcd1db;border-radius:50px;padding:8px 20px;display:inline-block;transition:opacity .4s;box-shadow:0 2px 8px rgba(232,99,122,.1);}
+
+    /* ── Polaroid Wall ── */
+    .polaroid-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px;}
+    .polaroid{
+      background:#fff;padding:10px 10px 28px;border-radius:4px;
+      box-shadow:0 6px 24px rgba(184,51,76,.15),0 1px 4px rgba(0,0,0,.08);
+      width:calc(33% - 12px);max-width:162px;min-width:110px;
+      transform:rotate(var(--rot));transition:transform .3s,box-shadow .3s;cursor:pointer;
+    }
+    .polaroid:hover{transform:rotate(0deg) scale(1.08);box-shadow:0 14px 38px rgba(184,51,76,.3);z-index:2;}
+    .polaroid img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:2px;}
+    .polaroid-label{text-align:center;margin-top:7px;font-family:'Dancing Script',cursive;font-size:.95rem;color:var(--deep);}
+
+    /* ── Romantic message ── */
+    .message-section{background:linear-gradient(135deg,#fff0f4,#fce8ef);border:1px solid #f8c8d4;border-radius:18px;padding:22px 24px;margin-bottom:28px;}
+    .message-icon{font-size:1.5rem;margin-bottom:8px;display:block;}
+    .message-text{font-size:.87rem;line-height:1.75;color:var(--text);}
+    .message-text strong{color:var(--deep);font-weight:600;}
+
+    /* ── Reasons I Love You ── */
+    .reasons-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px;}
+    .reason-card{width:128px;height:100px;perspective:600px;cursor:pointer;}
+    .reason-inner{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);border-radius:14px;}
+    .reason-card.flipped .reason-inner{transform:rotateY(180deg);}
+    .reason-front,.reason-back{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;padding:10px;}
+    .reason-front{background:linear-gradient(135deg,var(--rose),var(--deep));flex-direction:column;gap:5px;}
+    .r-icon{font-size:1.55rem;}
+    .r-hint{font-size:.58rem;color:rgba(255,255,255,.75);}
+    .reason-back{background:#fff;border:1.5px solid #fcd1db;transform:rotateY(180deg);font-size:.7rem;font-weight:500;color:var(--deep);text-align:center;line-height:1.4;}
+
+    /* ── Surprise ── */
+    .btn-surprise{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;border:none;border-radius:50px;padding:14px 36px;font-family:'Poppins',sans-serif;font-size:.95rem;font-weight:600;cursor:pointer;box-shadow:0 6px 20px rgba(180,51,76,.35);transition:transform .2s,box-shadow .2s;}
+    .btn-surprise:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(180,51,76,.42);}
+    .surprise-msg{display:none;margin-top:22px;background:linear-gradient(135deg,#fff0f4,#fce4ec);border:1.5px solid var(--rose-light);border-radius:18px;padding:22px 20px;}
+    .surprise-msg.show{display:block;animation:popIn .5s cubic-bezier(.34,1.56,.64,1);}
+    .surprise-msg p{font-family:'Dancing Script',cursive;font-size:1.25rem;color:var(--deep);line-height:1.7;}
+    .hearts-row{font-size:1.5rem;margin-top:10px;letter-spacing:4px;}
+    @keyframes popIn{from{opacity:0;transform:scale(.88) translateY(10px);}to{opacity:1;transform:scale(1) translateY(0);}}
+
+    /* ── Sealed Envelope ── */
+    .envelope-outer{display:flex;justify-content:center;margin-top:16px;}
+    .envelope{
+      position:relative;width:260px;height:170px;cursor:pointer;
+      filter:drop-shadow(0 6px 18px rgba(184,51,76,.22));
+      transition:transform .3s;
+    }
+    .envelope:hover{transform:translateY(-5px) scale(1.03);}
+    .env-body{position:absolute;inset:0;background:linear-gradient(160deg,#fde8ef,#f8bbd0);border-radius:6px 6px 16px 16px;border:1.5px solid #f7a3b2;overflow:hidden;}
+    .env-flap{position:absolute;top:0;left:0;right:0;height:90px;overflow:hidden;transform-origin:top center;transition:transform .65s cubic-bezier(.4,0,.2,1);z-index:3;}
+    .env-flap svg{width:100%;display:block;}
+    .envelope.open .env-flap{transform:rotateX(180deg);}
+    .env-seal{
+      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+      width:42px;height:42px;border-radius:50%;
+      background:linear-gradient(135deg,var(--rose),var(--deep));
+      display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+      border:2.5px solid #fff;box-shadow:0 2px 8px var(--shadow);
+      transition:opacity .3s,transform .3s;z-index:4;
+    }
+    .envelope.open .env-seal{opacity:0;transform:translate(-50%,-50%) scale(0);}
+    .letter-paper{
+      position:absolute;left:14px;right:14px;
+      background:#fffafa;border-radius:6px;border:1px solid #fcd1db;
+      padding:16px 14px 14px;top:0;
+      transform:translateY(50px);
+      transition:transform .75s .3s cubic-bezier(.34,1.4,.64,1);
+      z-index:2;text-align:left;box-shadow:0 2px 8px rgba(232,99,122,.1);
+    }
+    .envelope.open .letter-paper{transform:translateY(-148px);}
+    .letter-paper p{font-family:'Dancing Script',cursive;font-size:.82rem;color:var(--deep);line-height:1.55;}
+    .env-hint{font-size:.73rem;color:var(--muted);margin-top:12px;}
+
+    /* Footer */
+    .footer{margin-top:28px;font-size:.72rem;color:var(--muted);letter-spacing:.05em;}
+    .footer span{color:var(--rose);}
+
+    @media(max-width:480px){
+      .card{padding:28px 18px 28px;border-radius:24px;}
+      h1{font-size:1.8rem;}
+      .polaroid{min-width:95px;}
+      .reason-card{width:108px;height:88px;}
+      .cbox{min-width:58px;}
+      .cbox-num{font-size:1.75rem;}
+      .envelope{width:220px;height:148px;}
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confettiCanvas"></canvas>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<!-- ══ MUSIC BAR ══ -->
+<div class="music-bar">
+  <span class="music-note" id="musicNote">🎵</span>
+  <span class="music-title" id="musicTitle">Upload your song 💕</span>
+  <button class="music-btn" id="playBtn" onclick="togglePlay()">▶</button>
+  <div class="music-prog-wrap">
+    <input type="range" class="music-prog" id="progBar" value="0" step="0.1" oninput="seekAudio(this.value)"/>
+    <span class="music-time" id="timeDisp">0:00</span>
+  </div>
+  <label class="music-upload">
+    📂 Upload
+    <input type="file" accept="audio/*" style="display:none" onchange="loadAudio(this)"/>
+  </label>
+  <audio id="bgAudio" loop></audio>
+</div>
+
+<div class="card">
+
+  <!-- Header -->
+  <div class="header-badge">💌 Our Love Story</div>
+  <h1>Hi Anantha Susmitha ❤️</h1>
+  <p class="subtitle">Our Beautiful College Memories</p>
+  <div class="divider"><span>🌸</span></div>
+
+  <!-- ══ LOVE COUNTDOWN ══ -->
+  <div class="countdown-section">
+    <div class="section-title">⏳ Our Love Countdown</div>
+    <div class="cd-boxes">
+      <div class="cbox"><div class="cbox-num" id="cdD">000</div><div class="cbox-label">Days</div></div>
+      <div class="cbox"><div class="cbox-num" id="cdH">00</div><div class="cbox-label">Hours</div></div>
+      <div class="cbox"><div class="cbox-num" id="cdM">00</div><div class="cbox-label">Minutes</div></div>
+      <div class="cbox"><div class="cbox-num" id="cdS">00</div><div class="cbox-label">Seconds</div></div>
+    </div>
+    <p class="cd-since">Since the day you walked into my life 💖</p>
+  </div>
+
+  <div class="divider"><span>📸</span></div>
+
+  <!-- ══ SLIDESHOW ══ -->
+  <div class="slideshow-wrap" id="slideshow">
+    <div class="slide active"><img src="su1.jpeg" alt="Memory 1"/></div>
+    <div class="slide"><img src="susi1.jpeg" alt="Memory 2"/></div>
+    <div class="slide"><img src="su3.jpeg" alt="Memory 3"/></div>
+    <div class="slide"><img src="su4.jpeg" alt="Memory 4"/></div>
+    <div class="slide"><img src="su.jpeg" alt="Memory 5"/></div>
+  </div>
+  <div class="dots" id="dots">
+    <div class="dot active" onclick="goTo(0)"></div>
+    <div class="dot" onclick="goTo(1)"></div>
+    <div class="dot" onclick="goTo(2)"></div>
+    <div class="dot" onclick="goTo(3)"></div>
+    <div class="dot" onclick="goTo(4)"></div>
+  </div>
+  <div class="caption-box"><div class="caption" id="caption">First beautiful memory together 💖</div></div>
+
+  <div class="divider"><span>🖼️</span></div>
+
+  <!-- ══ POLAROID WALL ══ -->
+  <div class="section-title">🖼️ Our Polaroid Wall</div>
+  <div class="polaroid-grid" id="polaroidGrid"></div>
+
+  <div class="divider" style="margin-top:28px;"><span>💫</span></div>
+
+  <!-- ══ ROMANTIC MESSAGE ══ -->
+  <div class="message-section">
+    <span class="message-icon">💫</span>
+    <p class="message-text">
+      Every moment with you feels like a dream I never want to wake up from.
+      <strong>Anantha Susmitha</strong>, you have painted my college days with the most beautiful colors —
+      your laughter, your warmth, and your presence make every ordinary day extraordinary.
+      These memories are my most treasured possessions, and you are the reason behind every smile. 🌹
+    </p>
+  </div>
+
+  <div class="divider"><span>💝</span></div>
+
+  <!-- ══ REASONS I LOVE YOU ══ -->
+  <div class="section-title">💝 Reasons I Love You</div>
+  <p style="font-size:.77rem;color:var(--muted);margin-bottom:4px;">Tap each heart to reveal 🌸</p>
+  <div class="reasons-grid" id="reasonsGrid"></div>
+
+  <div class="divider" style="margin-top:28px;"><span>✉️</span></div>
+
+  <!-- ══ SEALED LOVE LETTER ══ -->
+  <div class="section-title">✉️ A Letter For You</div>
+  <p style="font-size:.77rem;color:var(--muted);margin-bottom:4px;">Tap the envelope to open 💌</p>
+  <div class="envelope-outer">
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="env-body"></div>
+      <div class="env-flap">
+        <svg viewBox="0 0 260 95" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="0,0 260,0 130,90" fill="#f8bbd0" stroke="#f7a3b2" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="env-seal">💌</div>
+      <div class="letter-paper">
+        <p>
+          My dearest Susmitha,<br/><br/>
+          From the very first day I saw your smile, my heart found its home. 🌹<br/><br/>
+          Every memory we made is a treasure I hold forever. You are my sunshine, my laughter, my everything.<br/><br/>
+          I love you — today, tomorrow, always. 💖<br/><br/>
+          Forever yours ❤️
+        </p>
+      </div>
+    </div>
+  </div>
+  <p class="env-hint" id="envHint">Tap the envelope 💌</p>
+
+  <div class="divider" style="margin-top:28px;"><span>🎁</span></div>
+
+  <!-- ══ SURPRISE ══ -->
+  <button class="btn-surprise" id="surpriseBtn" onclick="showSurprise()">Click for Surprise 💖</button>
+  <div class="surprise-msg" id="surpriseMsg">
+    <p>
+      "To the one who holds my heart —<br/>
+      In every photograph, every memory, every heartbeat,<br/>
+      it's always been <strong>you</strong>. 🌹<br/><br/>
+      You are my sunshine on cloudy days,<br/>
+      my laughter in the quiet moments,<br/>
+      and my forever favorite person.<br/>
+      I love you more than words can ever say. 💖"
+    </p>
+    <div class="hearts-row">💗 💕 💖 💓 💞</div>
+  </div>
+
+  <div class="footer">Made with <span>♥</span> just for you · Always &amp; Forever</div>
+</div>
+
+<script>
+/* ─── SLIDESHOW ─── */
+const captions=['First beautiful memory together 💖','Our happiest day 🥰','Your smile is my favorite 😊','Best day of my life ❤️','Forever memory 💑'];
+const slides=document.querySelectorAll('.slide'),dotsEl=document.querySelectorAll('.dot'),captEl=document.getElementById('caption');
+let cur=0,sTimer;
+function goTo(n){
+  slides[cur].classList.remove('active');dotsEl[cur].classList.remove('active');
+  cur=(n+slides.length)%slides.length;
+  slides[cur].classList.add('active');dotsEl[cur].classList.add('active');
+  captEl.style.opacity='0';
+  setTimeout(()=>{captEl.textContent=captions[cur];captEl.style.opacity='1';},220);
+  clearInterval(sTimer);sTimer=setInterval(()=>goTo(cur+1),2500);
+}
+sTimer=setInterval(()=>goTo(cur+1),2500);
+
+/* ─── LOVE COUNTDOWN ─── */
+// ★ Change this date to your special day! Format: YYYY-MM-DD
+const START=new Date('2023-06-01T00:00:00');
+function tick(){
+  const d=Date.now()-START.getTime(),s=Math.floor(d/1e3),m=Math.floor(s/60),h=Math.floor(m/60),dy=Math.floor(h/24);
+  document.getElementById('cdD').textContent=String(dy).padStart(3,'0');
+  document.getElementById('cdH').textContent=String(h%24).padStart(2,'0');
+  document.getElementById('cdM').textContent=String(m%60).padStart(2,'0');
+  document.getElementById('cdS').textContent=String(s%60).padStart(2,'0');
+}
+tick();setInterval(tick,1000);
+
+/* ─── POLAROID WALL ─── */
+const plabels=['Us 💖','Smiling 😊','Together ❤️','Best day 🥰','Forever 💑'];
+const prots=['-3deg','2.5deg','-1.8deg','3.2deg','-2.2deg'];
+const photos=['susi1.jpeg','susi2.jpeg','susi3.jpeg','susi6.jpeg','susi5.jpeg'];
+const pg=document.getElementById('polaroidGrid');
+photos.forEach((filename,i)=>{
+  const d=document.createElement('div');
+  d.className='polaroid';d.style.setProperty('--rot',prots[i]);
+  d.innerHTML=`<img src="${filename}" alt="photo ${i+1}"/><div class="polaroid-label">${plabels[i]}</div>`;
+  pg.appendChild(d);
+});
+
+/* ─── REASONS I LOVE YOU ─── */
+const reasons=[
+  {icon:'😊',text:'Your smile lights up every room'},
+  {icon:'🌸',text:'Your gentle, kind heart'},
+  {icon:'🤣',text:'The way you make me laugh'},
+  {icon:'✨',text:'Your beautiful bright eyes'},
+  {icon:'🧠',text:'Your amazing intelligence'},
+  {icon:'🫂',text:'Your hugs feel like home'},
+  {icon:'💬',text:'Every little thing you say'},
+  {icon:'🌟',text:'You make ordinary days magical'},
+  {icon:'🎯',text:'Your strength & determination'},
+  {icon:'💖',text:'Simply because you are YOU'},
+];
+const rg=document.getElementById('reasonsGrid');
+reasons.forEach(r=>{
+  const c=document.createElement('div');c.className='reason-card';
+  c.innerHTML=`<div class="reason-inner"><div class="reason-front"><span class="r-icon">${r.icon}</span><span class="r-hint">Tap me ✨</span></div><div class="reason-back">${r.text}</div></div>`;
+  c.onclick=()=>c.classList.toggle('flipped');
+  rg.appendChild(c);
+});
+
+/* ─── SEALED LOVE LETTER ─── */
+let opened=false;
+function openLetter(){
+  opened=!opened;
+  document.getElementById('envelope').classList.toggle('open',opened);
+  document.getElementById('envHint').textContent=opened?'Our love letter 💌':'Tap the envelope 💌';
+}
+
+/* ─── SURPRISE ─── */
+function showSurprise(){
+  const m=document.getElementById('surpriseMsg'),b=document.getElementById('surpriseBtn');
+  m.classList.toggle('show');
+  b.textContent=m.classList.contains('show')?'Hide Message 🙈':'Click for Surprise 💖';
+  if(m.classList.contains('show'))m.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ─── MUSIC PLAYER ─── */
+const audio=document.getElementById('bgAudio');
+const playBtn=document.getElementById('playBtn');
+const progBar=document.getElementById('progBar');
+const timeDisp=document.getElementById('timeDisp');
+const musicNote=document.getElementById('musicNote');
+const musicTitle=document.getElementById('musicTitle');
+let playing=false;
+function togglePlay(){
+  if(!audio.src||audio.src===location.href){alert('Please tap 📂 Upload to add your song first!');return;}
+  if(playing){audio.pause();playBtn.textContent='▶';musicNote.style.animationPlayState='paused';}
+  else{audio.play();playBtn.textContent='⏸';musicNote.style.animationPlayState='running';}
+  playing=!playing;
+}
+function loadAudio(inp){
+  const f=inp.files[0];if(!f)return;
+  audio.src=URL.createObjectURL(f);
+  musicTitle.textContent=f.name.replace(/\.[^.]+$/,'');
+  audio.play();playing=true;playBtn.textContent='⏸';
+  musicNote.style.animationPlayState='running';
+}
+audio.addEventListener('timeupdate',()=>{
+  if(!audio.duration)return;
+  progBar.value=(audio.currentTime/audio.duration)*100;
+  const m=Math.floor(audio.currentTime/60),s=Math.floor(audio.currentTime%60);
+  timeDisp.textContent=`${m}:${s.toString().padStart(2,'0')}`;
+});
+audio.addEventListener('ended',()=>{playing=false;playBtn.textContent='▶';});
+function seekAudio(v){if(audio.duration)audio.currentTime=(v/100)*audio.duration;}
+
+/* ─── CONFETTI ON LOAD ─── */
+const canvas=document.getElementById('confettiCanvas'),ctx=canvas.getContext('2d');
+function resizeCanvas(){canvas.width=innerWidth;canvas.height=innerHeight;}
+resizeCanvas();window.addEventListener('resize',resizeCanvas);
+const COLS=['#e8637a','#f7a3b2','#fce4ec','#b5334c','#f48fb1','#fff','#ffcdd2','#ff80ab'];
+class Piece{
+  constructor(init){
+    this.x=Math.random()*canvas.width;
+    this.y=init?Math.random()*-canvas.height:-20;
+    this.r=4+Math.random()*8;
+    this.color=COLS[Math.floor(Math.random()*COLS.length)];
+    this.shape=Math.random()<.4?'heart':Math.random()<.6?'circle':'rect';
+    this.vy=1.8+Math.random()*3;this.vx=(Math.random()-.5)*2;
+    this.spin=(Math.random()-.5)*.18;this.angle=Math.random()*Math.PI*2;
+    this.opacity=.7+Math.random()*.3;
+  }
+  draw(){
+    ctx.save();ctx.globalAlpha=this.opacity;ctx.fillStyle=this.color;
+    ctx.translate(this.x,this.y);ctx.rotate(this.angle);
+    if(this.shape==='heart'){
+      const s=this.r*.55;ctx.beginPath();ctx.moveTo(0,s*.4);
+      ctx.bezierCurveTo(-s,-s*.2,-s*2,s*.8,0,s*2);
+      ctx.bezierCurveTo(s*2,s*.8,s,-s*.2,0,s*.4);ctx.fill();
+    }else if(this.shape==='circle'){
+      ctx.beginPath();ctx.arc(0,0,this.r,0,Math.PI*2);ctx.fill();
+    }else{ctx.fillRect(-this.r/2,-this.r/2,this.r,this.r*1.7);}
+    ctx.restore();
+  }
+  update(){
+    this.y+=this.vy;this.x+=this.vx;this.angle+=this.spin;
+    if(this.y>canvas.height+30){this.x=Math.random()*canvas.width;this.y=-20;}
+  }
+}
+const pieces=Array.from({length:150},(_,i)=>new Piece(i<80));
+let frame=0;
+function animConf(){
+  frame++;ctx.clearRect(0,0,canvas.width,canvas.height);
+  pieces.forEach(p=>{p.update();p.draw();});
+  if(frame<300)requestAnimationFrame(animConf);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+animConf();
+
+/* ─── FLOATING HEARTS ─── */
+const syms=['❤️','💖','💗','💓','💞','🌸','💕','✨'];
+const bgC=document.getElementById('heartsBg');
+function spawnHeart(){
+  const el=document.createElement('span');el.className='heart-particle';
+  el.textContent=syms[Math.floor(Math.random()*syms.length)];
+  el.style.left=Math.random()*100+'vw';
+  el.style.fontSize=(.8+Math.random()*1.2)+'rem';
+  const dur=7+Math.random()*8;
+  el.style.animationDuration=dur+'s';
+  el.style.animationDelay=Math.random()*4+'s';
+  bgC.appendChild(el);
+  setTimeout(()=>el.remove(),(dur+4)*1000);
+}
+for(let i=0;i<14;i++)setTimeout(spawnHeart,i*600);
+setInterval(spawnHeart,1800);
+</script>
+</body>
+</html>
